@@ -11,7 +11,7 @@ Here's a simple Node.js Express script that writes to a net socket after verifyi
 
 # Code
 
-```
+``` javascript
 const express = require('express');
 const net = require('net');
 
