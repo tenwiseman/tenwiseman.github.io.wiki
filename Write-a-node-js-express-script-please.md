@@ -1,4 +1,4 @@
-write a node js express script that writes to a net socket first checking that the socket is open
+# write a node js express script that writes to a net socket first checking that the socket is open
 
 Here's a simple Node.js Express script that writes to a net socket after verifying that the socket is open.
 
