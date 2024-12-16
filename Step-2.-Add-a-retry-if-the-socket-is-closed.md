@@ -113,7 +113,7 @@ Key Changes:
 Usage:
 
 * Start your Express app.
-* se a tool like Postman or curl to send a POST request:
+* use a tool like Postman or curl to send a POST request:
 ```
 {
     "message": "Hello, Socket Server!"
