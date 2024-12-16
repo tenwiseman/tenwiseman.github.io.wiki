@@ -1,4 +1,4 @@
-# Wrap this code in a class
+# I asked: Wrap this code in a class
 
 Here's the code refactored into a class-based structure. This encapsulates the socket logic and provides a cleaner way to manage connections and send messages.
 
