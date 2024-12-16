@@ -115,3 +115,40 @@ app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
 ```
+## Key Changes:
+
+1. **Encapsulation in SocketClient Class**:
+        Manages the socket connection, reconnection, and sending messages.
+        Provides clean, reusable methods like connectSocket and ensureSocketAndSend.
+
+2. **Express Integration**:
+        The SocketClient instance is used within the route handler to send messages.
+        Keeps the Express server code decoupled from socket logic.
+
+3. **Configurable Parameters**:
+        maxRetries and retryDelay are configurable via the SocketClient constructor.
+
+## **Usage**:
+
+1. Start the app with node app.js.
+2. Send a POST request to http://localhost:3000/send with a JSON body like:
+```
+{
+    "message": "Hello, Socket Server!"
+}
+```
+3. The SocketClient class will handle connection retries and message sending.
+
+## Example Output:
+1. On successful connection:
+Connected to the socket server
+Message sent: Hello, Socket Server!
+2. On retry due to socket disconnection:
+```
+Socket is not connected. Attempting to reconnect...
+Retrying to connect... (1/3)
+Connected to the socket server
+Message sent: Hello, Socket Server!
+```
+
+
