@@ -1,3 +1,5 @@
+# Add a retry if the socket is closed
+
 Here's the updated script with a retry mechanism to reconnect and send the message if the socket is closed:
 
 ## Updated Code:
