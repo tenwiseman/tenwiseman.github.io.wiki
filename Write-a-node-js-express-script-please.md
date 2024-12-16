@@ -79,3 +79,21 @@ app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
 ```
+### Instructions:
+
+1. Replace HOST and SOCKET_PORT with your actual socket server's host and port.
+1. Start the socket server separately.
+1. Start the Express app by running node app.js.
+1. Use a tool like Postman or curl to send a POST request to http://localhost:3000/send with a JSON payload like:
+
+    ```
+    {
+        "message": "Hello, Socket Server!"
+    }
+```
+
+### Notes:
+
+    The socket reconnect logic can be implemented if necessary, depending on your use case.
+    Add proper timeout and error handling for production systems.
+
