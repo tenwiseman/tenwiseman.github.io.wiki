@@ -5,9 +5,9 @@ Here's a simple Node.js Express script that writes to a net socket after verifyi
 ## Code Explanation:
 
 1. **Express Setup**: We use the Express framework to handle HTTP requests.
-2. **Net Socket Creation**: The net module is used to create and manage the socket.
-3. **Socket State Management**: The script checks if the socket is connected before writing data.
-4. **Socket Error Handling**: Ensures proper error handling for socket events.
+1. **Net Socket Creation**: The net module is used to create and manage the socket.
+1. **Socket State Management**: The script checks if the socket is connected before writing data.
+1. **Socket Error Handling**: Ensures proper error handling for socket events.
 
 # Code
 
@@ -86,7 +86,7 @@ app.listen(PORT, () => {
 1. Start the Express app by running node app.js.
 1. Use a tool like Postman or curl to send a POST request to http://localhost:3000/send with a JSON payload like:
 
-    ```
+```
     {
         "message": "Hello, Socket Server!"
     }
