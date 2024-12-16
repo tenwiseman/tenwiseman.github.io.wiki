@@ -3,7 +3,7 @@
 To receive data from the socket line by line, you can use a package like readline to process incoming data efficiently. Here's the updated class-based script with a listener that handles data line by line:
 
 ## Updated Code:
-```
+``` javascript
 const express = require('express');
 const net = require('net');
 const readline = require('readline');
