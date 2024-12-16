@@ -9,5 +9,5 @@ Saner people find another normal pastime hobby like frugal sky diving or extreme
 
 Contents
 
-1. How I got AI to code a RESTful web service
+1. How I got AI to write me a RESTful web service
 
