@@ -11,7 +11,7 @@ Here's a simple Node.js Express script that writes to a net socket after verifyi
 
 # Code
 
-<
+`
 const express = require('express');
 const net = require('net');
 
@@ -78,4 +78,4 @@ app.post('/send', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
->
+`
