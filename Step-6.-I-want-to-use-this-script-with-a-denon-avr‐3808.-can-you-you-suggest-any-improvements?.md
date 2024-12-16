@@ -20,7 +20,7 @@ this.socket.setKeepAlive(true, 10000); // Enable keep-alive with a 10-second int
 ```
 3. **Command-Specific Endpoints**
 * Create REST endpoints tailored for the AVR’s operations, such as power control, volume adjustment, input selection, etc. For example:
-```
+``` javascript
 // Power control
 app.post('/power', async (req, res) => {
     const { state } = req.body; // "on" or "off"
@@ -54,11 +54,12 @@ app.post('/volume', async (req, res) => {
   * Example response: PWON (Power ON confirmation), MV35 (Volume set to 35).
 
 *  Implement a parser for incoming lines:
+``` javascript
 socketClient.setLineCallback((line) => {
     console.log(`Received: ${line}`);
     // Add logic to parse and process AVR-specific responses
 });
-
+```
 5. **Command Queue**
 ``` javascript
 class CommandQueue {
@@ -107,7 +108,7 @@ app.post('/send-command', async (req, res) => {
 6. **Logging and debugging**
 * Add robust logging for commands sent and responses received.
 * Use a library like winston for structured logs:
-```
+``` javascript
 const winston = require('winston');
 
 const logger = winston.createLogger({
@@ -129,7 +130,7 @@ logger.info(`Received response: ${response}`);
 8. **Rate Limiting**
 * Prevent flooding the AVR with commands by adding rate limiting, especially for volume adjustments.
 ## Example REST Interface Adjustments
-```
+``` javascript
 app.post('/power', async (req, res) => {
     const { state } = req.body;
     if (!['on', 'off'].includes(state)) {
