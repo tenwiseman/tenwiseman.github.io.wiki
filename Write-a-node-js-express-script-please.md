@@ -1,12 +1,15 @@
 write a node js express script that writes to a net socket first checking that the socket is open
 
 Here's a simple Node.js Express script that writes to a net socket after verifying that the socket is open.
-Code Explanation:
+
+## Code Explanation:
 
 1. Express Setup: We use the Express framework to handle HTTP requests.
 2. Net Socket Creation: The net module is used to create and manage the socket.
 3. Socket State Management: The script checks if the socket is connected before writing data.
 4. Socket Error Handling: Ensures proper error handling for socket events.
+
+# Code
 
 <
 const express = require('express');
