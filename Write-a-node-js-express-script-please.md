@@ -94,6 +94,6 @@ app.listen(PORT, () => {
 
 ### Notes:
 
-    The socket reconnect logic can be implemented if necessary, depending on your use case.
-    Add proper timeout and error handling for production systems.
+* The socket reconnect logic can be implemented if necessary, depending on your use case.
+* Add proper timeout and error handling for production systems.
 
