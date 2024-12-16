@@ -1,10 +1,13 @@
-Hello, welcome to my ouside-work developer wiki.
+# Hello, welcome to my ouside-work developer wiki.
 
 This is a wasteland of my mutterings to do with software development, spending time exploring and finding new programming skills.
-I don't expect you may find anything useful here unless you are as mad as me...
+I don't expect you may find anything useful here unless you are as mad and sectionable as me...
 
-Sane people find another normal occupation like sky diving or stamp collecting :-)
+Saner people find another normal pastime hobby like sky diving or extreme stamp collecting ;-)
 
-</hr>
+***
 
-disclaimer
+Contents
+
+1. How I got AI to code a RESTful web service
+
