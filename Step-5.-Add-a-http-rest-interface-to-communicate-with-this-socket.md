@@ -2,7 +2,7 @@
 
 Here’s how to extend the class-based implementation to include an HTTP REST interface to interact with the socket. We'll include endpoints for sending messages, retrieving the last received data, and checking the socket's status.
 
-```
+``` javascript
 const express = require('express');
 const net = require('net');
 const readline = require('readline');
