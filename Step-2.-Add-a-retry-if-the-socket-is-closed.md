@@ -104,8 +104,35 @@ app.listen(PORT, () => {
 Key Changes:
 
 1. connectSocket: Wrapped in a Promise to allow easier handling of retries.
-1. **Retry Mechanism**:
+2. **Retry Mechanism**:
 * Added ensureSocketAndSend function to handle reconnection attempts and message sending.
 * If the socket is not connected or is destroyed, it tries to reconnect with exponential retries.
-1. Error Handling:
+3. **Error Handling**:
 * If reconnection fails after the maximum retries, an error is sent back to the client.
+
+Usage:
+
+* Start your Express app.
+* se a tool like Postman or curl to send a POST request:
+```
+{
+    "message": "Hello, Socket Server!"
+}
+```
+* If the socket is disconnected, the retry mechanism will handle reconnection automatically.
+
+## Example Output:
+
+1. Socket connected:
+```
+Connected to the socket server
+Message sent: Hello, Socket Server!
+```
+2. Socket disconnected and retried:
+```
+Socket is not connected. Attempting to reconnect...
+Retrying to connect... (1/3)
+Connected to the socket server
+Message sent: Hello, Socket Server!
+```
+
