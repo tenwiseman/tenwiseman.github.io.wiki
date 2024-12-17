@@ -156,7 +156,8 @@ class CommandQueue {
 ## 2. Integrate the Command Queue
 
 Modify the existing code to use the CommandQueue for all commands sent to the AVR.
-Initialize the Queue:
+
+### Initialize the Queue:
 ``` javascript
 const socketClient = new SocketClient(HOST, SOCKET_PORT);
 const commandQueue = new CommandQueue(socketClient);
@@ -164,7 +165,7 @@ const commandQueue = new CommandQueue(socketClient);
 ## 3. Update REST Endpoints
 
 Update REST endpoints to use the commandQueue.enqueue method.
-Example: Power Control
+### Example: Power Control
 ``` javascript
 app.post('/power', async (req, res) => {
     const { state } = req.body;
@@ -181,7 +182,7 @@ app.post('/power', async (req, res) => {
     }
 });
 ```
-Example: Volume Control
+### Example: Volume Control
 ``` javascript
 app.post('/volume', async (req, res) => {
     const { level } = req.body;
@@ -198,7 +199,7 @@ app.post('/volume', async (req, res) => {
     }
 });
 ```
-Example: Expect Command
+### Example: Expect Command
 ``` javascript
 app.post('/expect', async (req, res) => {
     const { command, expected, timeout } = req.body;
