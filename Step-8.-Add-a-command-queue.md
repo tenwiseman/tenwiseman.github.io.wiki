@@ -112,10 +112,10 @@ app.post('/expect', async (req, res) => {
 Adding a command queue ensures that commands sent to the Denon AVR-3808 are processed sequentially, avoiding conflicts and overlapping messages. This is particularly useful for devices like AVRs that process commands one at a time.
 
 Here’s how you can integrate a command queue into your script:
-1. Add a Command Queue Class
+## 1. Add a Command Queue Class
 
 The command queue manages command execution order. Each command is queued and processed sequentially.
-
+``` javascript
 class CommandQueue {
     constructor(socketClient) {
         this.socketClient = socketClient; // Reference to the SocketClient
@@ -152,20 +152,20 @@ class CommandQueue {
         }
     }
 }
-
-2. Integrate the Command Queue
+```
+## 2. Integrate the Command Queue
 
 Modify the existing code to use the CommandQueue for all commands sent to the AVR.
 Initialize the Queue:
-
+``` javascript
 const socketClient = new SocketClient(HOST, SOCKET_PORT);
 const commandQueue = new CommandQueue(socketClient);
-
-3. Update REST Endpoints
+```
+## 3. Update REST Endpoints
 
 Update REST endpoints to use the commandQueue.enqueue method.
 Example: Power Control
-
+``` javascript
 app.post('/power', async (req, res) => {
     const { state } = req.body;
     if (!['on', 'off'].includes(state)) {
@@ -180,9 +180,9 @@ app.post('/power', async (req, res) => {
         res.status(500).send(error.message);
     }
 });
-
+```
 Example: Volume Control
-
+``` javascript
 app.post('/volume', async (req, res) => {
     const { level } = req.body;
     if (isNaN(level) || level < 0 || level > 99) {
@@ -197,9 +197,9 @@ app.post('/volume', async (req, res) => {
         res.status(500).send(error.message);
     }
 });
-
+```
 Example: Expect Command
-
+``` javascript
 app.post('/expect', async (req, res) => {
     const { command, expected, timeout } = req.body;
 
@@ -215,7 +215,7 @@ app.post('/expect', async (req, res) => {
         res.status(500).json({ success: false, error: error.message });
     }
 });
-
+```
 ## 4. Command Queue Usage
 
 * Commands are added to the queue using commandQueue.enqueue.
