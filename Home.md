@@ -11,5 +11,5 @@ Something like frugal sky diving or extreme stamp collecting ;-)
 
 Contents
 
-1. How I got AI to write me a RESTful web service
+1. None
 
