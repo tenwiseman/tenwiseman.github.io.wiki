@@ -16,10 +16,15 @@ kubectl wait --namespace ingress-nginx \
   --for=condition=ready pod \
   --selector=app.kubernetes.io/component=controller \
   --timeout=180s
+```
+
 
 # kubectl get pods -A # should not be pending!
 
+Now go somewhere and generate PEM bundled certificates and keys. Copy them into a
+certs subdirectory.
 
+```
 kubectl create secret tls kube1-tls-secret \
  --cert=./certs/myhost.crt \
  --key=./certs/myhost.key -n awx
