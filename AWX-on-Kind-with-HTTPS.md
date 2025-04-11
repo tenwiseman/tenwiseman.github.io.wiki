@@ -1,5 +1,10 @@
 Following is some rough notes on how I setup AWX on Kind.
 
+Create the following
+
+
+
+
 ```
 kind delete cluster
 kind create cluster --config=kind.config
