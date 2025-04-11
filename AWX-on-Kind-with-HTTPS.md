@@ -1,1 +1,30 @@
 Following is some rough notes on how I setup AWX on Kind.
+
+```
+kind delete cluster
+kind create cluster --config=kind.config
+kubectl cluster-info --context kind-kind
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+kubectl -n ingress-nginx patch deployment ingress-nginx-controller \
+  --type='json' \
+  -p='[{"op": "remove", "path": "/spec/template/spec/nodeSelector"}]'
+
+kubectl config set-context --current --namespace=awx
+kubectl apply -k .
+
+kubectl wait --namespace ingress-nginx \
+  --for=condition=ready pod \
+  --selector=app.kubernetes.io/component=controller \
+  --timeout=180s
+
+# kubectl get pods -A # should not be pending!
+
+
+kubectl create secret tls kube1-tls-secret \
+ --cert=./certs/myhost.crt \
+ --key=./certs/myhost.key -n awx
+
+kubectl apply -f awx-ingress.yaml
+kubectl apply -f awx-cr.yaml
+```
+
