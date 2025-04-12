@@ -109,11 +109,9 @@ Copy them into a new certs subfolder, then define a new secret
  --cert=./certs/myhost.crt \
  --key=./certs/myhost.key -n awx
 
-## AWX Config
+## AWX-Ingress Config
 
-Create a file, awx-ingress.yaml
-Change the host name as necessary.
-
+Create a file, awx-ingress.yaml, replacing hostname as appropriate.
 ```
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -140,7 +138,14 @@ spec:
                 port:
                   number: 80 
 ```
-Create a file, awx-cr.yaml
+
+Apply this
+
+> kubectl apply -f awx-ingress.yaml
+
+## AWX Config
+
+Create a file, awx-cr.yaml, replacing hostname as appropriate.
 
 ```
 ---
@@ -153,6 +158,12 @@ spec:
   ingress_tls_secret: kube1-tls-secret 
   hostname: kube1.mydomain
 ```
+
+Apply this
+
+> kubectl apply -f awx-cr.yaml
+
+
 
 
 
