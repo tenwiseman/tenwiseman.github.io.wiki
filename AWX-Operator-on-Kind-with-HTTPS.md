@@ -57,7 +57,7 @@ Set the namespace context
 
 > kubectl config set-context --current --namespace=awx
 
-From the web find the latest stable tag release for [awx-operator](Find the latest tag here: https://github.com/ansible/awx-operator/releases).
+From the web find the latest stable tag release for [awx-operator](https://github.com/ansible/awx-operator/releases).
 Mine is [2.19.1](https://github.com/ansible/awx-operator/releases/tag/2.19.1)
 
 Clone the repository and checkout this tag
