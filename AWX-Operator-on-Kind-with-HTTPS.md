@@ -196,7 +196,7 @@ Testing locally, you should get back some HTML
 If this is successful, then https://kube1.domain should work from a network web browser.
 It may take a while displaying 'AWX Upgrading' until you get to the login page.
 
-## Rip it up and start again
+## Rip it up and start again ...
 
 The following 'recreatepods' bash script, will repeat the above minus creating the configuration files
 
