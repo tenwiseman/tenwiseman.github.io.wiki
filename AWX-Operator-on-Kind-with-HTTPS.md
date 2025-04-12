@@ -34,7 +34,7 @@ Set cluster context for kubectl
 
 > kubectl cluster-info --context kind-kind
 
-## NGINX
+## Install NGINX
 
 Install NGINX Ingress Controller
 
