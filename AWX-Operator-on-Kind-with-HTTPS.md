@@ -1,6 +1,8 @@
-Following is some rough notes on how I setup AWX on Kind, with HTTPS on the web interface.
+Following is some rough notes on how I successfully setup AWX on Kind, with HTTPS on the web interface.
 
 It's based on the [Ansible AWX Operator Documentation for AWX Operator on Kind](https://ansible.readthedocs.io/projects/awx-operator/en/latest/installation/kind-install.html)
+
+> Disclaimer: This is all installable entirely at your own risk. Please create this on non-critical infrastructure that is not internet facing or running someone else's critical production. With regard to support, I can't be anywhere as helpful as ChatGPT.
 
 ## Kind install
 
