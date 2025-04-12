@@ -99,7 +99,21 @@ Check NGINX Ingress Controller is running
 > kubectl get pods -A
 >> ingress-nginx        ingress-nginx-controller-xxxxxxx          1/1     Running     0          26h
 
-dd
+## Install certificate files for HTTPS
+
+Generate .crt and .key files suitable for your HTTPS infrastructure. I use [smallstep step-ca](https://smallstep.com/docs/step-ca/)
+
+Copy them into a new certs subfolder, then define a new secret
+
+> kubectl create secret tls kube1-tls-secret \
+ --cert=./certs/myhost.crt \
+ --key=./certs/myhost.key -n awx
+
+## fff
+
+
+
+
 
 
 
