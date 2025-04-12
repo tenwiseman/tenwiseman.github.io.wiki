@@ -228,4 +228,4 @@ kubectl apply -f awx-cr.yaml
 
 echo "please wait for web app"
 ```
-You now have a great song by Orange in your head. Drop this and fire up Spotify!
+You probably now have a great Scottish pop song by Orange Juice singing in your head. Drop this and fire up Spotify!
