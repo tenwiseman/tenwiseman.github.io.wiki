@@ -8,6 +8,8 @@ Install Kind for your chosen OS by referring to the [official Kind documentation
 - Also install [kubectl](https://kubernetes.io/docs/reference/kubectl/)
 - Create a working directory in your profile, i.e. /home/tenwiseman/AWX
 
+Use your own user account for the following, not root or sudo.
+
 ## Create the Kind Cluster
 
 Create a file called kind.config
