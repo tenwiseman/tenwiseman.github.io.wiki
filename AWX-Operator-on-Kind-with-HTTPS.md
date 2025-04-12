@@ -8,7 +8,9 @@ Install Kind for your chosen OS by referring to the [official Kind documentation
 - Also install [kubectl](https://kubernetes.io/docs/reference/kubectl/)
 - Create a working directory in your profile, i.e. /home/tenwiseman/AWX
 
-Use your own user account for the following, not root or sudo.
+> cd /home/tenwiseman/AWX
+
+Use your own user account when completing the following, not root or sudo.
 
 ## Create the Kind Cluster
 
@@ -55,6 +57,21 @@ Set the namespace context
 
 > kubectl config set-context --current --namespace=awx
 
+Find the latest tag release for [awx-operator](https://github.com/ansible/awx-operator).
+Mine is [2.19.1](https://github.com/ansible/awx-operator/releases/tag/2.19.1)
+
+Checkout the tag you want to install from
+
+```
+git clone git@github.com:ansible/awx-operator.git
+cd awx-operator
+git tag
+git checkout tags/<tag>
+
+# For instance:
+git checkout tags/2.7.2
+```
+## Deploy AWX
 
 
 
