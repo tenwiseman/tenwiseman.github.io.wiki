@@ -4,7 +4,8 @@ Following is some rough notes on how I setup AWX on Kind, with HTTPS
 
 Install Kind for your operating by referring to the [official Kind documentation](https://kind.sigs.k8s.io/docs/user/quick-start/) for more information.
 
-- Typically you will need to install Docker first. As I'm running Ubuntu, I chose docker engine and added myself to the docker group.
+- Typically you will need to install Docker first. As I'm running Ubuntu, I chose docker engine and added myself to the Linux docker group.
+- Also install [kubectl](https://kubernetes.io/docs/reference/kubectl/)
 - Create a working directory in your profile, i.e. /home/tenwiseman/AWX
 
 ## Create the Kind Cluster
@@ -50,7 +51,7 @@ Patch this deployment removing nodeSelector constraints. Without this, ingress-n
 
 Set the namespace context
 
-kubectl config set-context --current --namespace=awx
+> kubectl config set-context --current --namespace=awx
 
 
 
