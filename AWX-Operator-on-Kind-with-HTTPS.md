@@ -195,32 +195,12 @@ Testing locally, you should get back some HTML
 
 If this is successful, then https://kube1.domain should work from a network web browser.
 
+## Rip it up and start again
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+The following bash script, will repeat the above minus creating the configuration files
 
 ```
+#!/bin/bash
 kind delete cluster
 kind create cluster --config=kind.config
 kubectl cluster-info --context kind-kind
@@ -228,28 +208,24 @@ kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main
 kubectl -n ingress-nginx patch deployment ingress-nginx-controller \
   --type='json' \
   -p='[{"op": "remove", "path": "/spec/template/spec/nodeSelector"}]'
-
 kubectl config set-context --current --namespace=awx
 kubectl apply -k .
+
+echo "waiting for controller to be ready"
 
 kubectl wait --namespace ingress-nginx \
   --for=condition=ready pod \
   --selector=app.kubernetes.io/component=controller \
   --timeout=180s
-```
 
-
-# kubectl get pods -A # should not be pending!
-
-Now go somewhere and generate PEM bundled certificates and keys. Copy them into a
-certs subdirectory.
-
-```
 kubectl create secret tls kube1-tls-secret \
- --cert=./certs/myhost.crt \
- --key=./certs/myhost.key -n awx
+ --cert=./certs/kube1.housemedia.co.uk.crt \
+ --key=./certs/kube1.housemedia.co.uk.key -n awx
 
 kubectl apply -f awx-ingress.yaml
 kubectl apply -f awx-cr.yaml
+
+echo "please wait for web app"
 ```
 
+ 
