@@ -5,11 +5,12 @@ Following is some rough notes on how I setup AWX on Kind.
 Install Kind for your operating by referring to the [official Kind documentation](https://kind.sigs.k8s.io/docs/user/quick-start/) for more information.
 
 - Typically you will need to install Docker first. As I'm running Ubuntu, I chose docker engine and added myself to the docker group.
-- Create a working directory for the following
+- Create a working directory in your profile, i.e. /home/tenwiseman/AWX
 
 ## Create the Kind Cluster
 
 Create a file called kind.config
+
 
 
 
