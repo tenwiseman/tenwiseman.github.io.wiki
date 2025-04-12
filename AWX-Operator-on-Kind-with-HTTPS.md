@@ -57,11 +57,10 @@ Set the namespace context
 
 > kubectl config set-context --current --namespace=awx
 
-Find the latest tag release for [awx-operator](https://github.com/ansible/awx-operator).
+From the web find the latest stable tag release for [awx-operator](Find the latest tag here: https://github.com/ansible/awx-operator/releases).
 Mine is [2.19.1](https://github.com/ansible/awx-operator/releases/tag/2.19.1)
 
-Checkout the tag you want to install from
-
+Clone the repository and checkout this tag
 ```
 git clone git@github.com:ansible/awx-operator.git
 cd awx-operator
@@ -69,9 +68,32 @@ git tag
 git checkout tags/<tag>
 
 # For instance:
-git checkout tags/2.7.2
+git checkout tags/2.19.1
 ```
+
 ## Deploy AWX
+
+Create a file named kustomization.yaml
+
+Include the following referring to the chosen tag:
+
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - github.com/ansible/awx-operator/config/default?ref=2.19.1
+
+images:
+  - name: quay.io/ansible/awx-operator
+    newTag: 2.19.1
+
+namespace: awx
+```
+Run the following to apply the yaml
+
+> kubectl apply -k .
+
 
 
 
