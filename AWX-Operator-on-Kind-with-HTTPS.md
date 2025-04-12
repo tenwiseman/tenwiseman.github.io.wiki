@@ -203,6 +203,12 @@ Testing locally, you should get back some HTML
 If this is successful, then https://kube1.domain should work from a network web browser.
 It may take a while displaying 'AWX Upgrading' until you get to the login page.
 
+By default, the admin user is admin and the password is available in the <resourcename>-admin-password secret. To retrieve the admin password, run:
+
+> $ kubectl get secret awx-demo-admin-password -o jsonpath="{.data.password}" | base64 --decode ; echo
+>> yDL2Cx5Za94g9MvBP6B73nzVLlmfgPjR
+
+
 ## Rip it up and start again ...
 
 The following 'recreatepods' bash script, will repeat the above minus creating the configuration files
