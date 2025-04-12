@@ -60,7 +60,7 @@ Set the namespace context
 > kubectl config set-context --current --namespace=awx
 
 From the web find the latest stable tag release for [awx-operator](https://github.com/ansible/awx-operator/releases).
-Mine is [2.19.1](https://github.com/ansible/awx-operator/releases/tag/2.19.1)
+Currently it's [2.19.1](https://github.com/ansible/awx-operator/releases/tag/2.19.1)
 
 Clone the repository and checkout this tag
 ```
@@ -197,7 +197,7 @@ Also, you can look at the operator pod logs in order to know where the installat
 
 ## Testing the AWX website
 
-Testing locally, you should get back some HTML
+Testing locally, you should get back some HTML. If you don't, then why not ask my mate ChatGPT. He knows everything about the errors. 
 > curl -vk https://kube1.domain
 
 If this is successful, then https://kube1.domain should work from a network web browser.
