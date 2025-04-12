@@ -105,7 +105,7 @@ Check NGINX Ingress Controller is running
 
 Generate .crt and .key files suitable for your HTTPS infrastructure. I use [smallstep step-ca](https://smallstep.com/docs/step-ca/) but you can use whatever you have.
 
-Copy them into a new certs subfolder, then define a new secret
+Copy them into a new certs subfolder, then define this as a secret
 
 > kubectl create secret tls kube1-tls-secret \
  --cert=./certs/kube1.crt \
