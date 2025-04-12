@@ -188,6 +188,17 @@ kube-system          kube-proxy-bqf4p                                   1/1     
 kube-system          kube-scheduler-kind-control-plane                  1/1     Running     0          27h \
 local-path-storage   local-path-provisioner-7dc846544d-6rmqn            1/1     Running     0          27h
 
+## Testing the website
+
+Testing locally, you should get back some HTML
+> curl -vk https://kube1.domain
+
+If this is successful, then https://kube1.domain should work from a network web browser.
+
+
+
+
+
 
 
 
