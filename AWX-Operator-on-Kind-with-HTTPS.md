@@ -97,7 +97,7 @@ Run the following to apply the yaml
 Check NGINX Ingress Controller is running
 
 > kubectl get pods -A
-> ingress-nginx        ingress-nginx-controller-xxxxxxx          1/1     Running     0          26h
+>> ingress-nginx        ingress-nginx-controller-xxxxxxx          1/1     Running     0          26h
 
 dd
 
