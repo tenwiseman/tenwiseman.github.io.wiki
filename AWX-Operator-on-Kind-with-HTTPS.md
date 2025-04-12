@@ -34,6 +34,8 @@ Set cluster context for kubectl
 
 > kubectl cluster-info --context kind-kind
 
+## NGINX
+
 Install NGINX Ingress Controller
 
 > kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
