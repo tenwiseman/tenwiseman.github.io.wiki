@@ -40,6 +40,26 @@ Install NGINX Ingress Controller
 
 > kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
 
+Patch this deployment removing nodeSelector constraints. Without this, ingress-nginx-controller will stay stuck in pending
+
+> kubectl -n ingress-nginx patch deployment ingress-nginx-controller \
+  --type='json' \
+  -p='[{"op": "remove", "path": "/spec/template/spec/nodeSelector"}]'
+
+## AWX
+
+Set the namespace context
+
+kubectl config set-context --current --namespace=awx
+
+
+
+
+
+
+
+
+
 
 
 
