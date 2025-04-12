@@ -163,7 +163,8 @@ Apply this configuration with
 
 > kubectl apply -f awx-cr.yaml
 
-After a few moments, check all pods are running
+After approximately five minutes, check all pods are running
+- in particular you are looking for awx-demo-web-xxxxxxx
 
 > kubectl get pods -A
 >> NAMESPACE            NAME                                               READY   STATUS      RESTARTS   AGE \
