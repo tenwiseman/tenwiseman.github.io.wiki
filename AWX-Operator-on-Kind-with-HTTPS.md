@@ -188,19 +188,13 @@ kube-system          kube-proxy-bqf4p                                   1/1     
 kube-system          kube-scheduler-kind-control-plane                  1/1     Running     0          27h \
 local-path-storage   local-path-provisioner-7dc846544d-6rmqn            1/1     Running     0          27h
 
-## Testing the website
+## Testing the AWX website
 
 Testing locally, you should get back some HTML
 > curl -vk https://kube1.domain
 
 If this is successful, then https://kube1.domain should work from a network web browser.
 It may take a while displaying 'AWX Upgrading' until you get to the login page.
-
-
-
-
-
-
 
 ## Rip it up and start again
 
@@ -234,3 +228,4 @@ kubectl apply -f awx-cr.yaml
 
 echo "please wait for web app"
 ```
+You now have a great song by Orange in your head. Drop this and fire up Spotify!
