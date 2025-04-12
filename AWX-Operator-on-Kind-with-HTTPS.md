@@ -166,25 +166,25 @@ Apply this configuration with
 After a few moments, check all pods are running
 
 > kubectl get pods -A
->> NAMESPACE            NAME                                               READY   STATUS      RESTARTS   AGE
-awx                  awx-demo-migration-24.6.1-l7qbj                    0/1     Completed   0          27h
-awx                  awx-demo-postgres-15-0                             1/1     Running     0          27h
-awx                  awx-demo-task-5cdf56dbb6-6w8k2                     4/4     Running     0          27h
-awx                  awx-demo-web-975f776d-kjrk9                        3/3     Running     0          27h
-awx                  awx-operator-controller-manager-58b7c97f4b-cdhf4   2/2     Running     0          27h
-ingress-nginx        ingress-nginx-admission-create-kfnr8               0/1     Completed   0          27h
-ingress-nginx        ingress-nginx-admission-patch-8s5m5                0/1     Completed   1          27h
-ingress-nginx        ingress-nginx-controller-5f7cc96799-bqdps          1/1     Running     0          27h
-kube-system          coredns-668d6bf9bc-h6psf                           1/1     Running     0          27h
-kube-system          coredns-668d6bf9bc-qc7bc                           1/1     Running     0          27h
-kube-system          etcd-kind-control-plane                            1/1     Running     0          27h
-kube-system          kindnet-ggmnl                                      1/1     Running     0          27h
-kube-system          kindnet-zc8vx                                      1/1     Running     0          27h
-kube-system          kube-apiserver-kind-control-plane                  1/1     Running     0          27h
-kube-system          kube-controller-manager-kind-control-plane         1/1     Running     0          27h
-kube-system          kube-proxy-66fkw                                   1/1     Running     0          27h
-kube-system          kube-proxy-bqf4p                                   1/1     Running     0          27h
-kube-system          kube-scheduler-kind-control-plane                  1/1     Running     0          27h
+>> NAMESPACE            NAME                                               READY   STATUS      RESTARTS   AGE \
+awx                  awx-demo-migration-24.6.1-l7qbj                    0/1     Completed   0          27h \
+awx                  awx-demo-postgres-15-0                             1/1     Running     0          27h \
+awx                  awx-demo-task-5cdf56dbb6-6w8k2                     4/4     Running     0          27h \
+awx                  awx-demo-web-975f776d-kjrk9                        3/3     Running     0          27h \
+awx                  awx-operator-controller-manager-58b7c97f4b-cdhf4   2/2     Running     0          27h \
+ingress-nginx        ingress-nginx-admission-create-kfnr8               0/1     Completed   0          27h \
+ingress-nginx        ingress-nginx-admission-patch-8s5m5                0/1     Completed   1          27h \
+ingress-nginx        ingress-nginx-controller-5f7cc96799-bqdps          1/1     Running     0          27h \
+kube-system          coredns-668d6bf9bc-h6psf                           1/1     Running     0          27h \
+kube-system          coredns-668d6bf9bc-qc7bc                           1/1     Running     0          27h \
+kube-system          etcd-kind-control-plane                            1/1     Running     0          27h \
+kube-system          kindnet-ggmnl                                      1/1     Running     0          27h \
+kube-system          kindnet-zc8vx                                      1/1     Running     0          27h \
+kube-system          kube-apiserver-kind-control-plane                  1/1     Running     0          27h \
+kube-system          kube-controller-manager-kind-control-plane         1/1     Running     0          27h \
+kube-system          kube-proxy-66fkw                                   1/1     Running     0          27h \
+kube-system          kube-proxy-bqf4p                                   1/1     Running     0          27h \
+kube-system          kube-scheduler-kind-control-plane                  1/1     Running     0          27h \
 local-path-storage   local-path-provisioner-7dc846544d-6rmqn            1/1     Running     0          27h
 
 
