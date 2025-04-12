@@ -51,7 +51,7 @@ Patch this deployment removing nodeSelector constraints. Without this, ingress-n
   --type='json' \
   -p='[{"op": "remove", "path": "/spec/template/spec/nodeSelector"}]'
 
-## AWX
+## AWX install
 
 Set the namespace context
 
