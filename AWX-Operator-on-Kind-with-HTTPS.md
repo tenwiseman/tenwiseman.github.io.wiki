@@ -190,6 +190,11 @@ kube-system          kube-proxy-bqf4p                                   1/1     
 kube-system          kube-scheduler-kind-control-plane                  1/1     Running     0          27h \
 local-path-storage   local-path-provisioner-7dc846544d-6rmqn            1/1     Running     0          27h
 
+Also, you can look at the operator pod logs in order to know where the installation process is at:
+
+> kubectl logs -f deployments/awx-operator-controller-manager -c awx-manager
+
+
 ## Testing the AWX website
 
 Testing locally, you should get back some HTML
