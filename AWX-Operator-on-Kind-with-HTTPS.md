@@ -101,7 +101,7 @@ Check NGINX Ingress Controller is running
 
 ## Install certificate files for HTTPS
 
-Generate .crt and .key files suitable for your HTTPS infrastructure. I use [smallstep step-ca](https://smallstep.com/docs/step-ca/)
+Generate .crt and .key files suitable for your HTTPS infrastructure. I use [smallstep step-ca](https://smallstep.com/docs/step-ca/) but you can use whatever you have.
 
 Copy them into a new certs subfolder, then define a new secret
 
@@ -109,9 +109,50 @@ Copy them into a new certs subfolder, then define a new secret
  --cert=./certs/myhost.crt \
  --key=./certs/myhost.key -n awx
 
-## fff
+## AWX Config
 
+Create a file, awx-ingress.yaml
+Change the host name as necessary.
 
+```
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: awx-demo-ingress
+  namespace: awx
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - kube1.mydomain
+      secretName: kube1-tls-secret
+  rules:
+    - host: kube1.mydomain
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: awx-demo-service
+                port:
+                  number: 80 
+```
+Create a file, awx-cr.yaml
+
+```
+---
+apiVersion: awx.ansible.com/v1beta1
+kind: AWX
+metadata:
+  name: awx-demo
+spec:
+  ingress_type: ingress
+  ingress_tls_secret: kube1-tls-secret 
+  hostname: kube1.mydomain
+```
 
 
 
