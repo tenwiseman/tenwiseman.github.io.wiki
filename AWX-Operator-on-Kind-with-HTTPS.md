@@ -1,6 +1,14 @@
 Following is some rough notes on how I setup AWX on Kind.
 
-Create the following
+## Kind install
+
+Install Kind by refering to the [official Kind documentation](https://kind.sigs.k8s.io/docs/user/quick-start/) for more information.
+
+## Create the Kind Cluster
+
+Create a file called kind.config
+
+
 
 
 
