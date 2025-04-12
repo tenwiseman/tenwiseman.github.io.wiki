@@ -106,8 +106,8 @@ Generate .crt and .key files suitable for your HTTPS infrastructure. I use [smal
 Copy them into a new certs subfolder, then define a new secret
 
 > kubectl create secret tls kube1-tls-secret \
- --cert=./certs/myhost.crt \
- --key=./certs/myhost.key -n awx
+ --cert=./certs/kube1.crt \
+ --key=./certs/kube1.key -n awx
 
 ## AWX-Ingress Config
 
@@ -194,12 +194,19 @@ Testing locally, you should get back some HTML
 > curl -vk https://kube1.domain
 
 If this is successful, then https://kube1.domain should work from a network web browser.
+It may take a while displaying 'AWX Upgrading' until you get to the login page.
+
+
+
+
+
+
 
 ## Rip it up and start again
 
-The following bash script, will repeat the above minus creating the configuration files
+The following 'recreatepods' bash script, will repeat the above minus creating the configuration files
 
-```
+```bash
 #!/bin/bash
 kind delete cluster
 kind create cluster --config=kind.config
@@ -219,13 +226,11 @@ kubectl wait --namespace ingress-nginx \
   --timeout=180s
 
 kubectl create secret tls kube1-tls-secret \
- --cert=./certs/kube1.housemedia.co.uk.crt \
- --key=./certs/kube1.housemedia.co.uk.key -n awx
+ --cert=./certs/kube1.crt \
+ --key=./certs/kube1.key -n awx
 
 kubectl apply -f awx-ingress.yaml
 kubectl apply -f awx-cr.yaml
 
 echo "please wait for web app"
 ```
-
- 
