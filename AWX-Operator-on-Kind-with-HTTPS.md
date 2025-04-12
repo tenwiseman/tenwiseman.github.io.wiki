@@ -1,4 +1,4 @@
-Following is some rough notes on how I setup AWX on Kind.
+Following is some rough notes on how I setup AWX on Kind, with HTTPS
 
 ## Kind install
 
@@ -10,6 +10,36 @@ Install Kind for your operating by referring to the [official Kind documentation
 ## Create the Kind Cluster
 
 Create a file called kind.config
+```
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+nodes:
+- role: control-plane
+  extraPortMappings:
+  - containerPort: 80
+    hostPort: 80
+    listenAddress: "0.0.0.0"
+    protocol: tcp
+  - containerPort: 443
+    hostPort: 443
+    listenAddress: "0.0.0.0"
+    protocol: tcp
+- role: worker
+```
+Then create a cluster using that config
+
+> kind create cluster --config=kind.config
+
+Set cluster context for kubectl
+
+> kubectl cluster-info --context kind-kind
+
+Install NGINX Ingress Controller
+
+> kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+
+
+
 
 
 
