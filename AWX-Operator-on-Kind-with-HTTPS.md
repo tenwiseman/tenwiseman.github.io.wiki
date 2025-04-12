@@ -200,7 +200,7 @@ Also, you can look at the operator pod logs in order to know where the installat
 Testing locally, you should get back some HTML from this command.
 > curl -vk https://kube1.domain
 
-- If you don't, then why not ask my mate ChatGPT. He knows everything about the errors. 
+- If you don't, then why not ask my mate, ChatGPT. He knows everything about the errors. 
 
 If you are successful, then https://kube1.domain should work from a network web browser.
 It may take a while displaying 'AWX Upgrading' until you get to the login page.
